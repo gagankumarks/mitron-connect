@@ -13,9 +13,9 @@ RUN install-php-extensions intl imagick
 
 COPY --chown=www-data:www-data . .
 
-RUN chmod -R 755 storage  \
-    && mkdir -p bootstrap/cache \
-    && chmod -R 775 bootstrap/cache \
+RUN mkdir -p storage/logs bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 777 storage bootstrap/cache \
     && mkdir -p /var/lib/nginx/tmp \
     && chown -R www-data:www-data /var/lib/nginx \
     && chmod -R 755 /var/lib/nginx
