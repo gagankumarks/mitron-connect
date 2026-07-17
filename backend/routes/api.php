@@ -92,6 +92,8 @@ use HiEvents\Http\Actions\Orders\GetOrdersAction;
 use HiEvents\Http\Actions\Orders\MarkOrderAsPaidAction;
 use HiEvents\Http\Actions\Orders\MessageOrderAction;
 use HiEvents\Http\Actions\Orders\Payment\RefundOrderAction;
+use HiEvents\Http\Actions\Orders\Payment\Razorpay\CreateRazorpayOrderAction;
+use HiEvents\Http\Actions\Orders\Payment\Razorpay\VerifyRazorpayPaymentAction;
 use HiEvents\Http\Actions\Orders\Payment\Stripe\CreatePaymentIntentActionPublic;
 use HiEvents\Http\Actions\Orders\Payment\Stripe\GetPaymentIntentActionPublic;
 use HiEvents\Http\Actions\Orders\Public\AbandonOrderActionPublic;
@@ -526,6 +528,10 @@ $router->prefix('/public')->group(
         // Stripe payment gateway
         $router->post('/events/{event_id}/order/{order_short_id}/stripe/payment_intent', CreatePaymentIntentActionPublic::class);
         $router->get('/events/{event_id}/order/{order_short_id}/stripe/payment_intent', GetPaymentIntentActionPublic::class);
+
+        // Razorpay payment gateway
+        $router->post('/events/{event_id}/order/{order_short_id}/razorpay/create_order', CreateRazorpayOrderAction::class);
+        $router->post('/events/{event_id}/order/{order_short_id}/razorpay/verify_payment', VerifyRazorpayPaymentAction::class);
 
         // Questions
         $router->get('/events/{event_id}/questions', GetQuestionsPublicAction::class);

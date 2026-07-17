@@ -104,9 +104,13 @@ class AppServiceProvider extends ServiceProvider
 
     private function handleHttpsEnforcing(): void
     {
-        if ($this->app->environment('local')) {
-            URL::forceScheme('https');
-            URL::forceRootUrl(config('app.url'));
+        $appUrl = config('app.url');
+        if ($appUrl) {
+            $scheme = parse_url($appUrl, PHP_URL_SCHEME);
+            if ($scheme) {
+                URL::forceScheme($scheme);
+                URL::forceRootUrl($appUrl);
+            }
         }
     }
 
